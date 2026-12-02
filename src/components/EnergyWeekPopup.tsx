@@ -139,7 +139,10 @@ export default function EnergyWeekPopup() {
                   <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full rounded-full bg-[#EAB308] opacity-75 animate-ping" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#EAB308]" /></span>
                   Caracas · 22–25 Feb 2027
                 </div>
-                <p className="hidden md:block mt-4 text-4xl font-black tracking-tight text-white leading-none [text-shadow:0_2px_16px_rgba(0,0,0,0.9)]">Venezuela<br /><span className="text-[#EAB308]">Energy Week</span></p>
+                <div className="hidden md:block mt-4 [text-shadow:0_2px_16px_rgba(0,0,0,0.9)]">
+                  <p className="text-lg font-bold text-white leading-tight">Attending Venezuela Energy Week 2027?</p>
+                  <p className="mt-2 text-3xl font-black tracking-tight text-white leading-none">Delegation Security<br /><span className="text-[#EAB308]">Package by CSSG</span></p>
+                </div>
                 {daysLeft > 0 && (
                   <div className="mt-4 inline-flex w-fit items-baseline gap-2 rounded-xl bg-black/60 border border-white/10 px-4 py-2">
                     <span className="text-3xl md:text-4xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#FACC15] to-[#F97316]">{daysLeft}</span>
