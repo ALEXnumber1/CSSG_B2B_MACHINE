@@ -12,6 +12,7 @@ import CookieConsent from './components/CookieConsent'
 const FloatingCTA = lazy(() => import('./components/FloatingCTA'))
 const TacticalChat = lazy(() => import('./components/TacticalChat'))
 const FeedbackButton = lazy(() => import('./components/FeedbackButton'))
+const EnergyWeekPopup = lazy(() => import('./components/EnergyWeekPopup'))
 import { EXTERNAL_LINKS } from './lib/externalLinks'
 import { lazyWithPreload, type PreloadableComponent } from './lib/lazyWithPreload'
 
@@ -227,6 +228,7 @@ function AppContent() {
         <ScrollToTop />
         <Suspense fallback={null}>
           <Routes>{standaloneRoutes}</Routes>
+          <EnergyWeekPopup />
         </Suspense>
       </>
     );
@@ -392,6 +394,7 @@ function AppContent() {
         <FloatingCTA />
         <TacticalChat />
         <FeedbackButton />
+        <EnergyWeekPopup />
       </Suspense>
       <CookieConsent />
 
