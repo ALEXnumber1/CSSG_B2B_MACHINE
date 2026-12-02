@@ -14,7 +14,7 @@ import { routeLanguage } from '../i18n';
 
 const STORAGE_KEY = 'cssg_vew27_popup';
 const HIDE_DAYS = 7;
-const DELAY_MS = 2500;
+const DELAY_MS = 1000;
 const EVENT_START = new Date('2027-02-22T00:00:00-04:00');
 const EVENT_END =new Date('2027-02-26T00:00:00-04:00');
 const GUIDE = '/cecom-intel/venezuela-energy-week-2027-security';
