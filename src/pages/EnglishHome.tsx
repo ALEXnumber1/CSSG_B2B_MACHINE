@@ -104,7 +104,19 @@ export default function EnglishHome() {
     <div className="bg-[#0B0B0F] text-white">
       {/* Hero */}
       <section className="relative pt-36 pb-24 px-6 overflow-hidden">
-        <div className="max-w-5xl mx-auto text-center">
+        {/* Allegory: CSSG's command center, Venezuela's energy sector and its flag */}
+        <motion.img
+          src="/energy-week-cecom-oil.webp"
+          alt="CSSG's CECOM command center beside oil rigs at sunset under the Venezuelan flag"
+          fetchPriority="high"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          initial={{ scale: 1.08, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.6, ease: 'easeOut' }}
+        />
+        <div className="absolute inset-0 bg-[#0B0B0F]/70" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0B0B0F]/60 via-transparent to-[#0B0B0F]" aria-hidden="true" />
+        <div className="relative max-w-5xl mx-auto text-center [text-shadow:0_2px_18px_rgba(0,0,0,0.85)]">
           <motion.p initial="hidden" animate="visible" variants={fadeUp}
             className="inline-block px-4 py-1.5 mb-8 rounded-full text-[11px] font-bold uppercase tracking-[0.25em] text-sky-400 border border-sky-500/30 bg-sky-500/5">
             Caracas · Miami · Since 2009
@@ -114,7 +126,7 @@ export default function EnglishHome() {
             Security company in Venezuela for <span className="text-sky-400">international companies and investors</span>
           </motion.h1>
           <motion.p initial="hidden" animate="visible" variants={fadeUp}
-            className="text-lg text-gray-400 max-w-3xl mx-auto leading-relaxed mb-10">
+            className="text-lg text-gray-200 max-w-3xl mx-auto leading-relaxed mb-10">
             CSSG Global protects executives, investors, diplomatic missions and multinational operations in Venezuela,
             directly and in English, with our own people and our own command center in Caracas.
           </motion.p>
