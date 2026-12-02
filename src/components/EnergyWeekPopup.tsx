@@ -122,10 +122,9 @@ export default function EnergyWeekPopup() {
 
             {/* Visual panel */}
             <div className="relative min-h-[210px] md:min-h-full overflow-hidden">
-              <img src="/cecom_control_center_1777552494604.webp" alt="CECOM, CSSG's 24/7 monitoring center in Caracas" className="absolute inset-0 w-full h-full object-cover" loading="eager" />
-              <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#0B0B0F] via-[#0B0B0F]/60 to-[#0B0B0F]/10" />
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(234,179,8,0.25),transparent_60%)]" />
-              {/* Scan line over the command center */}
+              <img src="/energy-week-cecom-oil.webp" alt="CSSG's CECOM monitoring center beside oil rigs at sunset under the Venezuelan flag" className="absolute inset-0 w-full h-full object-cover" loading="eager" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0F] from-10% via-[#0B0B0F]/85 via-40% to-transparent to-70%" />
+                            {/* Scan line over the command center */}
               <motion.div
                 className="absolute left-0 right-0 h-16 bg-gradient-to-b from-transparent via-sky-400/25 to-transparent"
                 animate={{ top: ['-15%', '100%'] }}
@@ -140,7 +139,7 @@ export default function EnergyWeekPopup() {
                   <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full rounded-full bg-[#EAB308] opacity-75 animate-ping" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#EAB308]" /></span>
                   Caracas · 22–25 Feb 2027
                 </div>
-                <p className="hidden md:block mt-4 text-4xl font-black tracking-tight text-white leading-none">Venezuela<br /><span className="text-[#EAB308]">Energy Week</span></p>
+                <p className="hidden md:block mt-4 text-4xl font-black tracking-tight text-white leading-none [text-shadow:0_2px_16px_rgba(0,0,0,0.9)]">Venezuela<br /><span className="text-[#EAB308]">Energy Week</span></p>
                 {daysLeft > 0 && (
                   <div className="mt-4 inline-flex w-fit items-baseline gap-2 rounded-xl bg-black/60 border border-white/10 px-4 py-2">
                     <span className="text-3xl md:text-4xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#FACC15] to-[#F97316]">{daysLeft}</span>
