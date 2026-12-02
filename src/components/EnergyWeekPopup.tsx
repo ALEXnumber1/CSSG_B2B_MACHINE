@@ -18,7 +18,7 @@ const DELAY_MS = 1000;
 const EVENT_START = new Date('2027-02-22T00:00:00-04:00');
 const EVENT_END =new Date('2027-02-26T00:00:00-04:00');
 const GUIDE = '/cecom-intel/venezuela-energy-week-2027-security';
-const EXCLUDED = /^\/(admin|intranet|portal-rrhh|streaming|quejas|politica-privacidad|terminos-condiciones)|\/(gracias|thank-you)$/;
+const EXCLUDED = /^\/(en\/venezuela-energy-week-2027|admin|intranet|portal-rrhh|streaming|quejas|politica-privacidad|terminos-condiciones)|\/(gracias|thank-you)$/;
 
 const BENEFITS = [
   { icon: Radar, text: 'Fully customizable, from one executive to a full delegation' },

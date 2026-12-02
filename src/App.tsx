@@ -90,6 +90,8 @@ const DiplomaticSecurity = lazyWithPreload(() => import('./pages/landing/Diploma
 const DiplomaticSecurityThankYou = lazyWithPreload(() => import('./pages/landing/DiplomaticSecurityThankYou'))
 const InvestorSecurity = lazyWithPreload(() => import('./pages/landing/InvestorSecurity'))
 const InvestorSecurityThankYou = lazyWithPreload(() => import('./pages/landing/InvestorSecurityThankYou'))
+const EnergyWeekLanding = lazyWithPreload(() => import('./pages/landing/EnergyWeekLanding'))
+const EnergyWeekThankYou = lazyWithPreload(() => import('./pages/landing/EnergyWeekThankYou'))
 
 // Standalone landings: no Navbar/footer (see isStandaloneLanding).
 const standaloneRoutes = (
@@ -107,6 +109,8 @@ const standaloneRoutes = (
     <Route path="/en/diplomatic-security/thank-you" element={<DiplomaticSecurityThankYou />} />
     <Route path="/en/executive-protection-venezuela-investors" element={<InvestorSecurity />} />
     <Route path="/en/executive-protection-venezuela-investors/thank-you" element={<InvestorSecurityThankYou />} />
+    <Route path="/en/venezuela-energy-week-2027" element={<EnergyWeekLanding />} />
+    <Route path="/en/venezuela-energy-week-2027/thank-you" element={<EnergyWeekThankYou />} />
   </>
 )
 
@@ -220,7 +224,7 @@ function AppContent() {
     if (!hasLanguageChoice() && !i18n.language.startsWith(lng)) i18n.changeLanguage(lng);
   }, [location.pathname, i18n]);
 
-  const isStandaloneLanding = location.pathname === '/consultoria/escudo-diplomatico' || location.pathname.startsWith('/esrm-readiness') || location.pathname.startsWith('/empresa-de-seguridad') || location.pathname.startsWith('/consultoria-y-analisis-de-riesgos') || location.pathname.startsWith('/en/corporate-security-consulting') || location.pathname.startsWith('/en/diplomatic-security') || location.pathname.startsWith('/en/executive-protection-venezuela-investors');
+  const isStandaloneLanding = location.pathname === '/consultoria/escudo-diplomatico' || location.pathname.startsWith('/esrm-readiness') || location.pathname.startsWith('/empresa-de-seguridad') || location.pathname.startsWith('/consultoria-y-analisis-de-riesgos') || location.pathname.startsWith('/en/corporate-security-consulting') || location.pathname.startsWith('/en/diplomatic-security') || location.pathname.startsWith('/en/executive-protection-venezuela-investors') || location.pathname.startsWith('/en/venezuela-energy-week-2027');
 
   if (isStandaloneLanding) {
     return (

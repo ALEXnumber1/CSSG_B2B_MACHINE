@@ -60,6 +60,7 @@ function fuente_label(fuente) {
     cecom_intel: 'CECOM-Intel',
     secure_ground: 'Secure Ground (EN)',
     popup_energy_week: 'Venezuela Energy Week 2027 (EN)',
+    lp_energy_week_en: 'Landing Energy Week 2027 (EN, Ads)',
   };
   return map[fuente] || fuente.replace(/_/g, ' ');
 }
@@ -96,15 +97,15 @@ export default async function handler(req, res) {
       const isEscudo = safeFuente === 'escudo_diplomatico';
       const isUrgente = safeHorario.toLowerCase().includes('urgente');
       const accentColor = isEscudo ? '#D4AF37' : '#0EA5E9';
-      const subjectEmoji = isUrgente ? '🚨' : isEscudo ? '🔒' : safeFuente === 'popup_energy_week' ? '🔥' : '🔔';
-      const isEnergyWeek = safeFuente === 'popup_energy_week';
+      const isEnergyWeek = safeFuente === 'popup_energy_week' || safeFuente === 'lp_energy_week_en';
+      const subjectEmoji = isUrgente ? '🚨' : isEscudo ? '🔒' : isEnergyWeek ? '🔥' : '🔔';
       const subjectLabel = isUrgente
         ? `URGENTE — CITA ESCUDO DIPLOMÁTICO: ${safeNombre}`
         : isEnergyWeek
           ? `ENERGY WEEK 2027 — LEAD CALIENTE: ${safeNombre}${safeEmpresa ? ` (${safeEmpresa})` : ''}`
           : `NUEVO LEAD: ${safeNombre} (${safeFuente.toUpperCase()})`;
 
-      const isEnglishReply = ['lp_corporate_security_en', 'lp_diplomatic_security_en', 'secure_ground', 'popup_energy_week'].includes(safeFuente);
+      const isEnglishReply = ['lp_corporate_security_en', 'lp_diplomatic_security_en', 'secure_ground', 'popup_energy_week', 'lp_energy_week_en'].includes(safeFuente);
       const englishReplySubject = isEnergyWeek
         ? 'Re: Your Venezuela Energy Week security package — CSSG Global'
         : 'Re: Your Secure Ground briefing request — CSSG Global';
@@ -209,12 +210,13 @@ ISO 9001:2015 · Cyber Essentials`;
         lp_diplomatic_security_en: `Your request was received — CSSG Global`,
         secure_ground: `Man on the Ground Venezuela`,
         popup_energy_week: `Your Venezuela Energy Week security package — CSSG Global`,
+        lp_energy_week_en: `Your Venezuela Energy Week security package — CSSG Global`,
         default:            `Su expediente fue asignado a Consultoría Senior | CSSG Global`,
       };
       const welcomeSubject = welcomeSubjects[safeFuente] || welcomeSubjects.default;
 
       // Fuentes cuyo lead es de habla inglesa — reciben la bienvenida inmediata en inglés
-      const englishFuentes = ['lp_corporate_security_en', 'lp_diplomatic_security_en', 'secure_ground', 'popup_energy_week'];
+      const englishFuentes = ['lp_corporate_security_en', 'lp_diplomatic_security_en', 'secure_ground', 'popup_energy_week', 'lp_energy_week_en'];
       const isEnglishLead = englishFuentes.includes(safeFuente);
 
       const englishWelcomeHtml = `<!DOCTYPE html>

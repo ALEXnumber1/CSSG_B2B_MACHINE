@@ -402,7 +402,11 @@ export const GUIDES: Guide[] = [
       },
     ],
     sources: [SRC_VEW_DATES, SRC_VEW_PARTICIPANTS, SRC_US, SRC_UK],
-    cta: CTA_SECURE_GROUND,
+    cta: {
+      text: 'Attending with a delegation? Get a security package built around your team, with live monitoring on your own console. Tailored proposal within 24 hours.',
+      primary: { label: 'Get the Energy Week package', href: '/en/venezuela-energy-week-2027' },
+      secondary: { label: 'About Secure Ground', href: '/secure-ground' },
+    },
   },
   {
     slug: 'venezuela-travel-advisory-by-state',
