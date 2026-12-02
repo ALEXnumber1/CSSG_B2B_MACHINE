@@ -783,8 +783,9 @@ const routes = [
     path: 'en/venezuela-energy-week-2027',
     title: 'Venezuela Energy Week 2027: Delegation Security | CSSG',
     description: 'Security for your delegation at Venezuela Energy Week, Caracas 22–25 Feb 2027: Maiquetía meet and greet, vetted transfers, 24/7 CECOM monitoring on your own console.',
-    image: 'https://cssg-global.com/cecom_control_center_1777552494604.webp',
+    image: 'https://cssg-global.com/energy-week-hero-convoy.webp',
     preloadHero: true,
+    heroSrcset: '/energy-week-hero-convoy-960.webp 960w, /energy-week-hero-convoy.webp 2400w',
     jsonld: {"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Delegation security package for Venezuela Energy Week 2027", "serviceType": "Event and executive travel security", "description": "Pre-trip risk assessment, meet and greet at Maiquetía, armored or executive vehicles with vetted drivers, hotel and venue movement plans, 24/7 CECOM monitoring with the client’s own console, a daily 06:30 risk bulletin in English and a post-event report, for delegations attending Venezuela Energy Week in Caracas, 22–25 February 2027.", "provider": {"@type": "Organization", "@id": "https://cssg-global.com/#organization", "name": "CSSG", "url": "https://cssg-global.com"}, "areaServed": {"@type": "City", "name": "Caracas"}, "inLanguage": "en"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can the package cover a single executive?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is fully customizable, from one executive to a full delegation, and from an airport transfer to cover for the whole week."}}, {"@type": "Question", "name": "How do we follow our delegation in real time?", "acceptedAnswer": {"@type": "Answer", "text": "You receive your own access to a monitoring console connected to CSSG’s CECOM command center in Caracas, so your security office or headquarters can follow every movement live, from anywhere in the world."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the size of the delegation, the number of days and the vehicles required. A senior specialist sends a tailored proposal within 24 hours of your request, at no cost and with no obligation."}}, {"@type": "Question", "name": "When should we book?", "acceptedAnswer": {"@type": "Answer", "text": "Before you book flights. Arrival times, the hotel and the routes are the first things to plan, and options shrink as the event approaches."}}, {"@type": "Question", "name": "Do you cover follow-up meetings outside Caracas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Meetings in the days after the event are assessed in the same plan. Caracas is covered by CSSG’s own teams; other regions with authorized partners."}}, {"@type": "Question", "name": "Is our information kept confidential?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Itineraries and delegate details are handled under confidentiality and never shared with third parties. Ask for deletion at any time at gerencia@globalservices-ven.com."}}]}]}
   },
   {
@@ -1031,7 +1032,8 @@ routes.forEach(route => {
     // and gets silently blocked, wasting the preload hint entirely.
     const heroPath = route.image.replace(/^https?:\/\/[^/]+/, '');
     newHtml = newHtml.replace(/<link rel="preload" as="image" href="\/foto-hero\.webp" fetchpriority="high">\n?/i, '');
-    newHtml = newHtml.replace(/<\/head>/, `<link rel="preload" as="image" href="${heroPath}" fetchpriority="high" />\n  </head>`);
+    const srcset = route.heroSrcset ? ` imagesrcset="${route.heroSrcset}" imagesizes="100vw"` : '';
+    newHtml = newHtml.replace(/<\/head>/, `<link rel="preload" as="image" href="${heroPath}"${srcset} fetchpriority="high" />\n  </head>`);
   }
 
   // CECOM-Intel: its stylesheet is the lazy route's CSS chunk, which the browser only found after the

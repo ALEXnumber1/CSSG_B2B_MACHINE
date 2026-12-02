@@ -63,6 +63,12 @@ const CECOM_BENEFITS = [
   'Your own console: follow the delegation from anywhere',
 ];
 
+const OPS = [
+  { src: '/ops-cecom-caracas.webp', alt: 'CSSG CECOM operator tracking vehicles live near Maiquetía', title: 'CECOM, Caracas', body: 'An operator follows a transfer from Maiquetía live, vehicle by vehicle.' },
+  { src: '/ops-airport-convoy.webp', alt: 'CSSG vehicles waiting for a delegation at a Venezuelan airport', title: 'Airport reception', body: 'Vehicles in position before the delegation lands.' },
+  { src: '/ops-energy-site-convoy.webp', alt: 'CSSG convoy entering an energy facility in Venezuela', pos: '80% center', title: 'Energy site visit', body: 'A delegation convoy arriving at an industrial facility.' },
+];
+
 const STEPS = [
   { n: '01', title: 'Tell us dates and size', body: 'Two minutes: who is travelling, when, and where you are staying.' },
   { n: '02', title: 'Receive your tailored package', body: 'A senior specialist sends a proposal built around your delegation within 24 hours.' },
@@ -152,9 +158,9 @@ export default function EnergyWeekLanding() {
 
       {/* Hero + form */}
       <section className="relative min-h-[100svh] flex items-center pt-24 pb-16 md:pt-28">
-        <img src="/cecom_control_center_1777552494604.webp" alt="" aria-hidden="true" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-center" />
-        <div className="absolute inset-0 bg-[#0B0B0F]/75" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0F] via-[#0B0B0F]/70 to-[#0B0B0F]/40" />
+        <img src="/energy-week-hero-convoy.webp" srcSet="/energy-week-hero-convoy-960.webp 960w, /energy-week-hero-convoy.webp 2400w" sizes="100vw" alt="CSSG protection team and vehicles at an oil field at sunset" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-[35%_center]" />
+        <div className="absolute inset-0 bg-[#0B0B0F]/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0F]/90 via-[#0B0B0F]/45 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#0B0B0F]" />
 
         <div className="relative w-full max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center">
@@ -269,6 +275,26 @@ export default function EnergyWeekLanding() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Real operations */}
+      <section className="max-w-7xl mx-auto px-5 md:px-8 pt-20">
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }} variants={fadeUp} className="max-w-2xl">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-400">Real operations, not stock photos</p>
+          <h2 className="mt-2 text-3xl md:text-4xl font-black tracking-tight">This is how we move people in Venezuela today</h2>
+        </motion.div>
+        <div className="mt-8 grid md:grid-cols-3 gap-4">
+          {OPS.map(o => (
+            <motion.figure key={o.src} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} whileHover={{ y: -4 }}
+              className="group relative rounded-2xl overflow-hidden border border-white/10 bg-white/5">
+              <img src={o.src} alt={o.alt} loading="lazy" style={{ objectPosition: (o as { pos?: string }).pos }} className="w-full aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-105" />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-4 pt-12">
+                <p className="text-sm font-bold text-white">{o.title}</p>
+                <p className="text-xs text-gray-300 mt-0.5">{o.body}</p>
+              </figcaption>
+            </motion.figure>
+          ))}
         </div>
       </section>
 
