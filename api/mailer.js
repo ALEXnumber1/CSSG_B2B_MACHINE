@@ -59,6 +59,7 @@ function fuente_label(fuente) {
     lp_diplomatic_security_en: 'Diplomatic Security (EN)',
     cecom_intel: 'CECOM-Intel',
     secure_ground: 'Secure Ground (EN)',
+    popup_energy_week: 'Venezuela Energy Week 2027 (EN)',
   };
   return map[fuente] || fuente.replace(/_/g, ' ');
 }
@@ -74,7 +75,7 @@ export default async function handler(req, res) {
     return res.status(503).json({ error: 'Servicio de email no configurado.' });
   }
 
-  const { type, nombre, email, empresa, telefono, fuente, subject, html, cargo, vulnerabilidad, horario } = req.body || {};
+  const { type, nombre, email, empresa, telefono, fuente, subject, html, cargo, vulnerabilidad, horario, mensaje } = req.body || {};
 
   if (!nombre || !email) return res.status(400).json({ error: 'Faltan campos requeridos: nombre, email.' });
 
@@ -87,6 +88,7 @@ export default async function handler(req, res) {
   const safeCargo = safe(cargo);
   const safeVulnerabilidad = safe(vulnerabilidad);
   const safeHorario = safe(horario);
+  const safeMensaje = safe(mensaje);
 
   try {
     /* ─────────────── LEAD: admin notification + welcome to lead ─────────────── */
@@ -94,18 +96,23 @@ export default async function handler(req, res) {
       const isEscudo = safeFuente === 'escudo_diplomatico';
       const isUrgente = safeHorario.toLowerCase().includes('urgente');
       const accentColor = isEscudo ? '#D4AF37' : '#0EA5E9';
-      const subjectEmoji = isUrgente ? '🚨' : isEscudo ? '🔒' : '🔔';
+      const subjectEmoji = isUrgente ? '🚨' : isEscudo ? '🔒' : safeFuente === 'popup_energy_week' ? '🔥' : '🔔';
+      const isEnergyWeek = safeFuente === 'popup_energy_week';
       const subjectLabel = isUrgente
         ? `URGENTE — CITA ESCUDO DIPLOMÁTICO: ${safeNombre}`
-        : `NUEVO LEAD: ${safeNombre} (${safeFuente.toUpperCase()})`;
+        : isEnergyWeek
+          ? `ENERGY WEEK 2027 — LEAD CALIENTE: ${safeNombre}${safeEmpresa ? ` (${safeEmpresa})` : ''}`
+          : `NUEVO LEAD: ${safeNombre} (${safeFuente.toUpperCase()})`;
 
-      const isEnglishReply = ['lp_corporate_security_en', 'lp_diplomatic_security_en', 'secure_ground'].includes(safeFuente);
-      const englishReplySubject = 'Re: Your Secure Ground briefing request — CSSG Global';
+      const isEnglishReply = ['lp_corporate_security_en', 'lp_diplomatic_security_en', 'secure_ground', 'popup_energy_week'].includes(safeFuente);
+      const englishReplySubject = isEnergyWeek
+        ? 'Re: Your Venezuela Energy Week security package — CSSG Global'
+        : 'Re: Your Secure Ground briefing request — CSSG Global';
       const englishReplyBody = `Dear ${safeNombre},
 
-Thank you for reaching out about Secure Ground.
+${isEnergyWeek ? 'Thank you for your interest in our Venezuela Energy Week security package.' : 'Thank you for reaching out about Secure Ground.'}
 
-I would be glad to walk you through how we support teams travelling to Venezuela. Would one of these 30-minute slots work for you?
+I would be glad to walk you through how we support ${isEnergyWeek ? 'delegations attending Venezuela Energy Week in Caracas, 22–25 February 2027' : 'teams travelling to Venezuela'}. Would one of these 30-minute slots work for you?
 
 - [Day, date] at [time] Caracas time (UTC-4)
 - [Day, date] at [time] Caracas time (UTC-4)
@@ -126,7 +133,7 @@ ISO 9001:2015 · Cyber Essentials`;
         ? `mailto:${safeEmail}?subject=${encodeURIComponent(englishReplySubject)}&body=${encodeURIComponent(englishReplyBody)}`
         : `mailto:${safeEmail}?subject=Re: Su solicitud — CSSG`;
       const whatsappText = isEnglishReply
-        ? `Hello ${safeNombre}, this is Alexander Briceño from CSSG Global, following up on your Secure Ground briefing request.`
+        ? `Hello ${safeNombre}, this is Alexander Briceño from CSSG Global, following up on your ${isEnergyWeek ? 'Venezuela Energy Week package' : 'Secure Ground briefing'} request.`
         : `Hola ${safeNombre}, le contacto de CSSG.`;
 
       /* 1. Notificación al admin */
@@ -162,6 +169,8 @@ ISO 9001:2015 · Cyber Essentials`;
             <td style="padding:8px 0;border-bottom:1px solid #1a1a1a;"><p style="color:#fff;font-size:13px;margin:0;">${safeCargo}</p></td></tr>` : ''}
         ${safeHorario ? `<tr><td style="padding:8px 0;border-bottom:1px solid #1a1a1a;"><p style="color:#555;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin:0;">Horario cita</p></td>
             <td style="padding:8px 0;border-bottom:1px solid #1a1a1a;"><p style="color:${accentColor};font-size:13px;font-weight:700;margin:0;">${safeHorario}</p></td></tr>` : ''}
+        ${safeMensaje ? `<tr><td style="padding:8px 0;border-bottom:1px solid #1a1a1a;"><p style="color:#555;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin:0;">Detalle</p></td>
+            <td style="padding:8px 0;border-bottom:1px solid #1a1a1a;"><p style="color:#fff;font-size:13px;margin:0;">${safeMensaje}</p></td></tr>` : ''}
         ${safeVulnerabilidad ? `<tr><td style="padding:8px 0;"><p style="color:#555;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin:0;">Vulnerabilidad</p></td>
             <td style="padding:8px 0;"><p style="color:#ef4444;font-size:13px;font-weight:600;margin:0;">${safeVulnerabilidad}</p></td></tr>` : ''}
       </table>
@@ -199,12 +208,13 @@ ISO 9001:2015 · Cyber Essentials`;
         lp_corporate_security_en: `Your Corporate Security Assessment request was received | CSSG Global`,
         lp_diplomatic_security_en: `Your request was received — CSSG Global`,
         secure_ground: `Man on the Ground Venezuela`,
+        popup_energy_week: `Your Venezuela Energy Week security package — CSSG Global`,
         default:            `Su expediente fue asignado a Consultoría Senior | CSSG Global`,
       };
       const welcomeSubject = welcomeSubjects[safeFuente] || welcomeSubjects.default;
 
       // Fuentes cuyo lead es de habla inglesa — reciben la bienvenida inmediata en inglés
-      const englishFuentes = ['lp_corporate_security_en', 'lp_diplomatic_security_en', 'secure_ground'];
+      const englishFuentes = ['lp_corporate_security_en', 'lp_diplomatic_security_en', 'secure_ground', 'popup_energy_week'];
       const isEnglishLead = englishFuentes.includes(safeFuente);
 
       const englishWelcomeHtml = `<!DOCTYPE html>
