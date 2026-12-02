@@ -9,6 +9,7 @@ import {
 import { saveLead } from '../../lib/leads';
 import { sendLeadNotification } from '../../lib/email';
 import CookieConsent from '../../components/CookieConsent';
+import IntelLayersMap from '../../components/IntelLayersMap';
 
 // ─────────────────────────────────────────────────────────────
 // Paid-traffic landing: Venezuela Energy Week 2027 delegation security package (EN).
@@ -53,6 +54,13 @@ const PACKAGE = [
   { icon: MonitorSmartphone, title: 'Your own monitoring console', body: 'Follow your delegation live from CSSG’s CECOM on your own console, from headquarters or anywhere in the world.' },
   { icon: FileText, title: 'Daily risk bulletin at 06:30', body: 'In English, every morning: what changed overnight, protests, closures and incidents near your routes.' },
   { icon: ShieldCheck, title: 'Post-event report', body: 'Departure transfer planned with the same care, follow-up meetings assessed, and a trip report for your next visit.' },
+];
+
+const CECOM_BENEFITS = [
+  'Watched 24/7 by analysts, every day of the event',
+  'OSINT, HUMINT and SOCINT fused into one picture',
+  'Route changes before your vehicle reaches a problem',
+  'Your own console: follow the delegation from anywhere',
 ];
 
 const STEPS = [
@@ -144,7 +152,7 @@ export default function EnergyWeekLanding() {
 
       {/* Hero + form */}
       <section className="relative min-h-[100svh] flex items-center pt-24 pb-16 md:pt-28">
-        <img src="/energy-week-cecom-oil.webp" alt="" aria-hidden="true" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover" />
+        <img src="/cecom_control_center_1777552494604.webp" alt="" aria-hidden="true" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-center" />
         <div className="absolute inset-0 bg-[#0B0B0F]/75" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0F] via-[#0B0B0F]/70 to-[#0B0B0F]/40" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#0B0B0F]" />
@@ -178,6 +186,7 @@ export default function EnergyWeekLanding() {
               <span className="inline-flex items-center gap-2"><img src="/iso-9001-badge-cropped.webp" alt="ISO 9001:2015" className="h-9 w-auto" width={36} height={36} loading="lazy" /> ISO 9001:2015</span>
               <span>17+ years without an incident</span>
               <span>12+ years with G7 embassies</span>
+              <span className="font-bold text-sky-300">OSINT · HUMINT · SOCINT</span>
             </div>
           </motion.div>
 
@@ -263,27 +272,28 @@ export default function EnergyWeekLanding() {
         </div>
       </section>
 
-      {/* Console */}
-      <section className="max-w-7xl mx-auto px-5 md:px-8 py-20 grid lg:grid-cols-2 gap-10 items-center">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="relative rounded-3xl overflow-hidden border border-white/10">
-          <img src="/cecom_control_center_1777552494604.webp" alt="CSSG’s CECOM command center in Caracas" className="w-full h-full object-cover aspect-[4/3]" loading="lazy" />
-          <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-md bg-red-600/90 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.2em]">
-            <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" /> Live · CECOM 24/7
-          </div>
+      {/* CECOM: benefits + intelligence-layers map */}
+      <section className="max-w-7xl mx-auto px-5 md:px-8 py-20">
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }} variants={fadeUp} className="max-w-3xl">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-400">The CECOM · what sets it apart</p>
+          <h2 className="mt-2 text-3xl md:text-4xl font-black tracking-tight">One live map of Venezuela, every intelligence layer, on your own console</h2>
+          <p className="mt-4 text-gray-400">Most providers send a driver and a phone number. CSSG’s CECOM command center in Caracas fuses open sources, its own people on the ground and social-media monitoring into one live picture, and gives your security office its own access to it, from headquarters or from anywhere in the world.</p>
         </motion.div>
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-400">What sets it apart</p>
-          <h2 className="mt-2 text-3xl md:text-4xl font-black tracking-tight">Watch your delegation live, from your own console</h2>
-          <p className="mt-4 text-gray-400">Most providers send a driver and a phone number. CSSG gives your security office its own access to the monitoring of your delegation from the CECOM command center in Caracas, in real time, from headquarters or from anywhere in the world.</p>
-          <ul className="mt-6 grid gap-3">
-            {['Every movement tracked, from the airport to the last dinner', 'Alerts on protests, closures and incidents near your routes', 'One specialist who knows where every delegate is'].map(t => (
-              <li key={t} className="flex items-start gap-3 text-sm text-gray-200"><Check className="w-4 h-4 mt-0.5 text-emerald-400 shrink-0" />{t}</li>
-            ))}
-          </ul>
-          <button onClick={() => toForm('console')} className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#0EA5E9] hover:bg-sky-400 px-6 py-3.5 text-sm font-bold text-black transition">
+        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {CECOM_BENEFITS.map(t => (
+            <div key={t} className="flex items-start gap-3 rounded-2xl backdrop-blur-xl bg-white/5 border border-white/5 p-4 text-sm text-gray-200">
+              <Check className="w-4 h-4 mt-0.5 text-emerald-400 shrink-0" />{t}
+            </div>
+          ))}
+        </div>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }} variants={fadeUp} className="mt-10">
+          <IntelLayersMap />
+        </motion.div>
+        <div className="mt-10 text-center">
+          <button onClick={() => toForm('console')} className="inline-flex items-center gap-2 rounded-xl bg-[#0EA5E9] hover:bg-sky-400 px-6 py-3.5 text-sm font-bold text-black transition">
             Include console access in my package <ArrowRight className="w-4 h-4" />
           </button>
-        </motion.div>
+        </div>
       </section>
 
       {/* Steps */}
